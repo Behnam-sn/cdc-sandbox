@@ -1,0 +1,6 @@
+rules:
+  - pattern: kafka.connect<type=connector-metrics, connector=(.+), task=(.+)><>status
+    name: kafka_connect_task_status
+    labels:
+      connector: "$1"
+      task: "$2"

@@ -1,0 +1,136 @@
+GET http://localhost:8083 HTTP/1.1
+
+###
+
+GET http://localhost:8083/connector-plugins HTTP/1.1
+
+###
+
+GET http://localhost:8083/connectors HTTP/1.1
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+    "name": "mysql-sakila-connector",
+    "config": {
+      "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+      "database.hostname": "mysql",
+      "database.port": "3306",
+      "database.user": "user",
+      "database.password": "password",
+      "database.server.id": "184054",
+      "database.server.name": "sakila",
+      "topic.prefix": "dbserver1",
+      "database.include.list": "sakila",
+      "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+      "schema.history.internal.kafka.topic": "schema-changes.sakila"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "clickhouse-sakila-actor-sink",
+  "config": {
+    "connector.class": "com.clickhouse.kafka.connect.ClickHouseSinkConnector",
+    "tasks.max": "1",
+    
+    "topics": "dbserver1.sakila.actor",
+
+    "hostname": "clickhouse",
+    "port": "8123",
+    "ssl": "false",
+    "username": "kafka",
+    "password": "password",
+    "database": "sakila",
+    "topic2TableMap": "dbserver1.sakila.actor=actor",
+
+    "table": "actor",
+    
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    
+    "errors.tolerance": "none",
+    "errors.deadletterqueue.topic.name": "clickhouse-sink-errors",
+    "errors.deadletterqueue.topic.replication.factor": "1",
+    "errors.retry.timeout": "30000",
+    "errors.retry.delay.max.ms": "1000",
+    
+    "exactlyOnce": "false",
+    
+    "clickhouseSettings": "async_insert=1, wait_for_async_insert=1, max_insert_block_size=1048576",
+    
+    "transforms": "unwrap,renameFields,extractTimestamp,addMetadata",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.unwrap.add.fields": "op,source.ts_ms",
+    
+    "transforms.renameFields.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+    "transforms.renameFields.renames": "__deleted:_deleted,__op:_op",
+    
+    "transforms.extractTimestamp.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+    "transforms.extractTimestamp.field": "last_update",
+    "transforms.extractTimestamp.target.type": "Timestamp",
+    "transforms.extractTimestamp.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
+    
+    "transforms.addMetadata.type": "org.apache.kafka.connect.transforms.InsertField$Value",
+    "transforms.addMetadata.static.field": "_version",
+    "transforms.addMetadata.static.value": "${timestamp}",
+    
+    "fieldsMapping": "actor_id:actor_id,first_name:first_name,last_name:last_name,last_update:last_update,source.ts_ms:_source_ts_ms",
+    
+    "auto.create.tables": "false",
+    "table.management.enabled": "false",
+    
+    "max.poll.records": "500",
+    "buffer.flush.time": "1000",
+    "buffer.flush.rows": "10000"
+  }
+}
+
+###
+
+DELETE  http://localhost:8083/connectors/clickhouse-sakila-actor-sink HTTP/1.1
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "clickhouse-test-minimal",
+  "config": {
+    "connector.class": "com.clickhouse.kafka.connect.ClickHouseSinkConnector",
+    "tasks.max": "1",
+    "topics": "dbserver1.sakila.actor",
+    "hostname": "clickhouse",
+    "port": "8123",
+    "username": "kafka",
+    "password": "password",
+    "database": "sakila",
+    "topic2TableMap": "dbserver1.sakila.actor=actor",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    
+    "data.format": "DEBEZIUM_JSON",
+    
+    "errors.tolerance": "none",
+    "exactlyOnce": "false",
+    "clickhouseSettings": "async_insert=1, wait_for_async_insert=0"
+  }
+}
+
+###
+
+DELETE  http://localhost:8083/connectors/clickhouse-test-minimal HTTP/1.1
+
+###

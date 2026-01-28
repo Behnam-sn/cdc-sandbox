@@ -1,0 +1,493 @@
+GET http://localhost:8083 HTTP/1.1
+
+###
+
+GET http://localhost:8083/connectors HTTP/1.1
+
+###
+
+post http://localhost:8083/connectors/mysql-sakila-connector HTTP/1.1
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+    "name": "mysql-sakila-connector",
+    "config": {
+      "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+      "database.hostname": "mysql",
+      "database.port": "3306",
+      "database.user": "user",
+      "database.password": "password",
+      "database.server.id": "184054",
+      "database.server.name": "sakila",
+      "topic.prefix": "dbserver1",
+      "database.include.list": "sakila",
+      "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+      "schema.history.internal.kafka.topic": "schema-changes.sakila"
+    }
+  }
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-actor",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.actor",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "actor_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-address",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.address",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "address_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-category",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.category",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "category_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-city",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.city",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "city_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-country",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.country",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "country_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-customer",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.customer",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "customer_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-film",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.film",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "film_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-film",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.film",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "film_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-inventory",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.inventory",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "inventory_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-language",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.language",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "language_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-payment",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.payment",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "payment_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-rental",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.rental",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "rental_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-staff",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.staff",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "staff_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
+
+###
+
+POST http://localhost:8083/connectors HTTP/1.1
+content-type: application/json
+
+{
+  "name": "sqlserver-sink-store",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+
+    "connection.url": "jdbc:sqlserver://sqlserver:1433;databaseName=sakila;encrypt=true;trustServerCertificate=true",
+    "connection.username": "sa",
+    "connection.password": "Your_password123",
+
+    "topics": "dbserver1.sakila.store",
+
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "store_id",
+
+    "schema.evolution": "basic",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+
+    "use.time.zone": "UTC"
+  }
+}
